@@ -6,8 +6,7 @@
   <title>Word Matching Game</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2 family=Noto+Sans+KR:wght@400;700;900&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
   <style>
     .card {
       perspective: 1000px;
@@ -57,7 +56,7 @@
       color: #ffffff;
       transform: rotateY(180deg);
       border: 3px solid #8b5cf6;
-      font-size: clamp(12px, 3.2vw, 17px);
+      font-size: clamp(11px, 3vw, 16px);
     }
     .card.matched {
       opacity: 0.25;
@@ -103,38 +102,26 @@
       animation: slideUp 0.3s ease-out;
     }
     @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-  <script src="/_sdk/telemetry_sdk.js"></script>
  </head>
  <body class="h-full">
-  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fce7f3 100%); font-family: 'Noto Sans KR', sans-serif;">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%); font-family: 'Noto Sans KR', sans-serif;">
    <div class="max-w-5xl mx-auto px-4 py-6">
     <header class="text-center mb-8">
-     <div style="font-size: 48px; margin-bottom: 8px;">
-      🎮✨
-     </div>
-     <h1 id="title" class="text-4xl font-black mb-2" style="font-family: 'Space Mono', monospace; background: linear-gradient(135deg, #d946ef, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4과 단어 매칭 게임</h1>
+     <div style="font-size: 48px; margin-bottom: 8px;">🎮✨</div>
+     <h1 id="title" class="text-4xl font-black mb-2" style="font-family: 'Space Mono', monospace; color: #ffffff;">4과 단어 매칭 게임</h1>
      <p style="color: #a855f7; font-size: 14px; font-weight: 600;">영단어와 한국어 뜻을 매칭하세요! 🎯</p>
      <div class="mt-4 flex justify-center gap-3 flex-wrap">
       <span style="background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px;">⭐ <span id="score">점수: 0</span></span> 
       <span style="background: linear-gradient(135deg, #a78bfa, #c4b5fd); color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px;">🎪 <span id="round-info">라운드: 1/6</span></span> 
-      <button id="new-game-btn" style="background: linear-gradient(135deg, #ec4899, #f43f5e); color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; border: none; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">🔄 새 게임</button>
+      <button id="new-game-btn" style="background: #f97316; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; border: none; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">🔄 새 게임</button>
      </div>
     </header>
     
-    <div id="game-area" class="grid grid-cols-4 gap-3 mb-8 max-w-md mx-auto sm:max-w-xl md:max-w-2xl">
-    </div>
+    <div id="game-area" class="grid grid-cols-4 gap-3 mb-8 max-w-md mx-auto sm:max-w-xl md:max-w-2xl"></div>
     
     <div id="result-msg" class="hidden text-center font-bold text-2xl text-purple-600 mb-6"></div>
     
@@ -287,16 +274,14 @@ function endGame() {
 
 document.getElementById('new-game-btn').onclick = startGame;
 
-/* 수정된 부분: 캔바 전용 조합을 없애고 배포된 현재 브라우저 주소(window.location.href)를 그대로 가져와 QR 생성 */
 function generateQR() {
   const container = document.getElementById('qr-code');
   const currentUrl = window.location.href; 
-  
-  container.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}" alt="QR Code" width="200" height="200" loading="lazy" onerror="this.style.background='#e5e7eb';this.alt='QR 코드 로딩 실패';" style="display:block; border-radius: 12px;">`;
+  container.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}" alt="QR Code" width="200" height="200" loading="lazy" style="display:block; border-radius: 12px;">`;
 }
 
 function openQR() {
-  generateQR(); // 모달을 열 때 최신 주소 기반으로 QR을 생성하도록 보완
+  generateQR();
   document.getElementById('qr-modal').classList.add('active');
 }
 
@@ -306,46 +291,7 @@ function closeQR() {
 
 document.getElementById('share-btn').onclick = openQR;
 
-// Element SDK
-const defaultConfig = {
-  game_title: '4과 단어 매칭 게임',
-  background_color: '#1e1b4b',
-  text_color: '#ffffff',
-  accent_color: '#f97316',
-  surface_color: '#312e81',
-  secondary_action_color: '#818cf8'
-};
-
-window.elementSdk.init({
-  defaultConfig,
-  onConfigChange: async (config) => {
-    const title = config.game_title || defaultConfig.game_title;
-    document.getElementById('title').textContent = title;
-    const bg = config.background_color || defaultConfig.background_color;
-    const surface = config.surface_color || defaultConfig.surface_color;
-    document.getElementById('app').style.background = `linear-gradient(135deg, ${bg} 0%, ${surface} 50%, ${bg} 100%)`;
-    const textColor = config.text_color || defaultConfig.text_color;
-    document.getElementById('title').style.color = textColor;
-    const accent = config.accent_color || defaultConfig.accent_color;
-    document.getElementById('new-game-btn').style.backgroundColor = accent;
-  },
-  mapToCapabilities: (config) => ({
-    recolorables: [
-      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
-      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
-      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
-      { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
-      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
-    ],
-    borderables: [],
-    fontEditable: undefined,
-    fontSizeable: undefined
-  }),
-  mapToEditPanelValues: (config) => new Map([
-    ["game_title", config.game_title || defaultConfig.game_title]
-  ])
-});
-
+// 게임 최초 실행
 startGame();
 lucide.createIcons();
 </script>
